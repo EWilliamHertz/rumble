@@ -1,0 +1,27 @@
+name: Import Rumble project
+
+on:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download project archive
+        run: curl -fsSL -o /tmp/rumble.tar.gz https://rumble.glimmerfall.online/rumble-import-8e13ffa0.tar.gz
+      - name: Unpack into repository
+        run: |
+          tar -xzf /tmp/rumble.tar.gz -C .
+          rm -f .github/workflows/import.yml
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import GlimmerFall Rumble project"
+          git push
