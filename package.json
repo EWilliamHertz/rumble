@@ -1,0 +1,13 @@
+{
+  "name": "glimmerfall-rumble",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GlimmerFall Rumble - first playable browser platform fighter",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build-public.mjs",
+    "deploy": "node scripts/build-public.mjs && npx --yes firebase-tools@15 deploy --only hosting"
+  }
+}

@@ -1,0 +1,30 @@
+// GlimmerFall Rumble — Arena rooms: Firestore rules snippet
+//
+// HOW TO USE
+// 1. Open the Firebase Console for project glimmerfall-shared.
+// 2. Open Firestore Database -> Rules.
+// 3. Inside the existing `match /databases/{database}/documents { ... }` block, paste ONLY this
+//    block next to the other GlimmerFall collections:
+//
+//      match /rumble_arena_rooms/{roomCode} {
+//        allow read, create, update, delete: if true;
+//      }
+//
+// 4. Click Publish.
+//
+// DO NOT publish this file on its own and DO NOT run `firebase deploy --only firestore:rules`
+// with it. The CLI deploys a whole rules file and would replace every other rule in the project.
+// Paste the block into the existing rules in the Console instead.
+//
+// Arena has no sign-in. Anyone with the public web config can read and write Arena room documents.
+// A room holds only the two display names, Entity choices, stage, ready flags and the two WebRTC
+// connection messages (offer and answer). Never put private data in a room.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rumble_arena_rooms/{roomCode} {
+      allow read, create, update, delete: if true;
+    }
+  }
+}

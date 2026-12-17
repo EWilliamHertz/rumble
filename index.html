@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03040a">
+  <meta name="description" content="GlimmerFall Rumble: a fan-made browser platform fighter set in the stages of the GlimmerFall universe.">
+  <title>GlimmerFall Rumble</title>
+  <link rel="icon" type="image/png" href="./assets/logo-256.png">
+  <link rel="apple-touch-icon" href="./assets/logo-256.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="frame">
+      <canvas id="game" width="1280" height="720" aria-label="GlimmerFall Rumble match"></canvas>
+    </div>
+
+    <section id="menu" class="screen menu-screen" aria-label="Main menu">
+      <div class="menu-inner">
+        <div class="brand">
+          <div class="emblem">
+            <img src="./assets/logo.png" width="1920" height="1920" alt="GlimmerFall logo: gold crown with a blue crystal">
+          </div>
+          <h1 class="wordmark" aria-label="GlimmerFall"><span class="wm-glimmer">GLIMMER</span><span class="wm-fall">FALL</span></h1>
+          <p class="kicker">RUMBLE</p>
+          <p class="tagline">A fan-made platform fighter from the GlimmerFall universe. Seven worlds, one fractured Nexus, and a crown lit by a blue crystal.</p>
+          <div class="realm-row" aria-label="Four realms: Solari, Umbri, Terra, Aether">
+            <span class="realm-badge"><img src="./assets/factions/solari.png" alt=""><span>Solari</span></span>
+            <span class="realm-badge"><img src="./assets/factions/umbri.png" alt=""><span>Umbri</span></span>
+            <span class="realm-badge"><img src="./assets/factions/terra.png" alt=""><span>Terra</span></span>
+            <span class="realm-badge"><img src="./assets/factions/aether.png" alt=""><span>Aether</span></span>
+          </div>
+        </div>
+
+        <nav class="menu-actions" aria-label="Play options">
+          <button type="button" class="btn btn-primary" id="btn-play">
+            <span class="btn-title">Play</span>
+            <span class="btn-sub">Guided first duel · exact keys shown · about 2 minutes</span>
+          </button>
+          <button type="button" class="btn" id="btn-arena">
+            <span class="btn-title">Arena</span>
+            <span class="btn-sub">2 players live over the internet · room code or Quick Match</span>
+          </button>
+          <button type="button" class="btn" id="btn-versus">
+            <span class="btn-title">Versus</span>
+            <span class="btn-sub">1 player vs CPU · 10 Entities · 2 stages · 3 stocks</span>
+          </button>
+          <button type="button" class="btn" id="btn-practice">
+            <span class="btn-title">Practice</span>
+            <span class="btn-sub">Free play · switch through all 10 Entities</span>
+          </button>
+          <div class="menu-minor">
+            <button type="button" class="btn-ghost" id="btn-controls">Controls &amp; Keys</button>
+            <button type="button" class="btn-ghost" id="btn-sound">Sound: On</button>
+          </div>
+        </nav>
+
+        <p class="menu-foot">Glimmer is the battle resource. Tix is money only, and this version has no shop.<br>Fan-made, non-commercial concept. Not affiliated with Nintendo or Super Smash Bros.</p>
+      </div>
+    </section>
+
+    <section id="setup" class="screen setup-screen hidden" aria-label="Versus setup">
+      <div class="card setup-card">
+        <p class="eyebrow" id="setup-eyebrow">VERSUS CPU · THE NEXUS</p>
+        <h2>Choose your duel</h2>
+        <div class="stage-pick">
+          <h3>Stage</h3>
+          <div class="stage-options" id="stage-options" role="radiogroup" aria-label="Stage"></div>
+          <p class="hint" id="stage-hint"></p>
+        </div>
+        <div class="setup-grid">
+          <div class="setup-col">
+            <h3>Your Entity</h3>
+            <div class="fighter-options" id="p1-fighters"></div>
+            <p class="hint realm-hint" id="p1-hint"></p>
+          </div>
+          <div class="setup-col">
+            <h3>CPU opponent</h3>
+            <div class="fighter-options" id="p2-fighters"></div>
+            <p class="hint" id="p2-hint"></p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-ghost" id="setup-back">Back</button>
+          <button type="button" class="btn-ghost" id="setup-controls">Controls &amp; Keys</button>
+          <button type="button" class="btn btn-primary" id="setup-start"><span class="btn-title">Start duel</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="arena" class="screen setup-screen hidden" aria-label="Arena lobby">
+      <div class="card setup-card arena-card">
+        <p class="eyebrow">ARENA · LIVE TWO-PLAYER</p>
+        <h2>Play online</h2>
+        <p class="arena-note">Fight a real player on another device. Same rules as Versus: 3 stocks, the 10 Entities and both stages.</p>
+        <label class="arena-field" for="arena-name">
+          <span>Your name</span>
+          <input id="arena-name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player">
+        </label>
+        <div class="arena-actions">
+          <button type="button" class="btn btn-primary" id="arena-create">
+            <span class="btn-title">Create room</span>
+            <span class="btn-sub">Get a short room code to share</span>
+          </button>
+          <button type="button" class="btn" id="arena-quick">
+            <span class="btn-title">Quick Match</span>
+            <span class="btn-sub">Find any open player</span>
+          </button>
+        </div>
+        <div class="arena-join">
+          <label class="arena-field" for="arena-code">
+            <span>Room code</span>
+            <input id="arena-code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE">
+          </label>
+          <button type="button" class="btn-ghost" id="arena-join">Join with code</button>
+        </div>
+        <p class="arena-status" id="arena-status" role="status" aria-live="polite"></p>
+        <button type="button" class="btn-ghost hidden arena-cancel" id="arena-cancel">Cancel search</button>
+        <div class="card-actions">
+          <button type="button" class="btn-ghost" id="arena-back">Back</button>
+          <button type="button" class="btn-ghost" id="arena-controls">Controls &amp; Keys</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="arena-room" class="screen setup-screen hidden" aria-label="Arena room">
+      <div class="card setup-card arena-card">
+        <p class="eyebrow" id="room-eyebrow">ARENA ROOM</p>
+        <div class="room-head">
+          <div>
+            <h2>Room <span id="room-code">-----</span></h2>
+            <p class="hint" id="room-code-hint">Share this code with the other player.</p>
+          </div>
+          <button type="button" class="btn-ghost" id="room-copy">Copy code</button>
+        </div>
+        <div class="room-players">
+          <div class="room-player" id="room-p1"></div>
+          <div class="room-player" id="room-p2"></div>
+        </div>
+        <div class="room-section">
+          <h3 id="room-entity-title">Your Entity</h3>
+          <div class="fighter-options room-entities" id="room-entities"></div>
+        </div>
+        <div class="stage-pick room-stage">
+          <h3>Stage</h3>
+          <div class="stage-options" id="room-stages"></div>
+          <p class="hint" id="room-stage-hint"></p>
+        </div>
+        <p class="arena-status" id="room-status" role="status" aria-live="polite"></p>
+        <div class="card-actions">
+          <button type="button" class="btn-ghost" id="room-leave">Leave</button>
+          <button type="button" class="btn btn-primary" id="room-ready"><span class="btn-title">Ready</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal" class="screen modal-screen hidden" role="dialog" aria-modal="true" aria-label="Game dialog">
+      <div class="card modal-card" id="modal-card"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
